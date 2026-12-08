@@ -1,26 +1,18 @@
-# Movemaster RV M1 c# Library
+# Movemaster RV M1 c# Library collection
 
-Control a Mitsubishi Movemaster EX RV-M1 via serial RS232 port 
+Libraries for the Mitsubishi Movemaster RV M1 robot written in 
 
-![Mitsubishi Movemaster EX RV-M1](images/Movemaster.jpg)
+- C# for PC usage
+- C for ESP32
 
-## How to start
+## Libraries
 
-** in dotnet: **
+- [C# Library for PC](./dotnet)
+- [C Library for ESP32](./esp32)
 
-```csharp
-using (var robot = await MovemasterRobotArm.CreateAsync(comportName: "COM15"))
-{
-    await robot.SetToolLength(50);
-    await robot.SetSpeed(3);
-    await robot.MoveTo(.0, +420.0, +290, -30, 0); // away
-}
-```
+## Disclaimer
 
-## Horizontal extension
-
-The routines for controlling the horizonal extension enable an increase of the reachable space on the horizontal. When using them, the length of the extension to the centre of the robot hand must be specified.
-
-![Horizontal extension Mitsubishi Movemaster EX RV-M1](images/HorizontalExtension1.jpg)
-
-![Horizontal extension Mitsubishi Movemaster EX RV-M1](images/HorizontalExtension2.jpg)
+Use these libraries at your own risk. The authors are not responsible for any damage or injury caused by the use of these libraries.
+Especially when working with hardware like the Mitsubishi Movemaster RV M1 robot, ensure that all safety precautions are followed.
+Wire details and informations may be wrong or incomplete. 
+Always double-check with the official documentation and ensure proper connections before powering up the robot.
