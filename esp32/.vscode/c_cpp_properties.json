@@ -8,8 +8,8 @@
         {
             "name": "PlatformIO",
             "includePath": [
-                "Y:/Mitsubish-Movemaster-RV-M1/ESP32Control/ESP32Code/include",
-                "Y:/Mitsubish-Movemaster-RV-M1/ESP32Control/ESP32Code/src",
+                "Y:/Mitsubish-Movemaster-RV-M1/Movemaster-RV-M1-Library/esp32/include",
+                "Y:/Mitsubish-Movemaster-RV-M1/Movemaster-RV-M1-Library/esp32/src",
                 "C:/Users/DanielSpringwald/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/newlib/platform_include",
                 "C:/Users/DanielSpringwald/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include",
                 "C:/Users/DanielSpringwald/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/esp_additions/freertos",
@@ -244,8 +244,8 @@
             "browse": {
                 "limitSymbolsToIncludedHeaders": true,
                 "path": [
-                    "Y:/Mitsubish-Movemaster-RV-M1/ESP32Control/ESP32Code/include",
-                    "Y:/Mitsubish-Movemaster-RV-M1/ESP32Control/ESP32Code/src",
+                    "Y:/Mitsubish-Movemaster-RV-M1/Movemaster-RV-M1-Library/esp32/include",
+                    "Y:/Mitsubish-Movemaster-RV-M1/Movemaster-RV-M1-Library/esp32/src",
                     "C:/Users/DanielSpringwald/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/newlib/platform_include",
                     "C:/Users/DanielSpringwald/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include",
                     "C:/Users/DanielSpringwald/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/esp_additions/freertos",
