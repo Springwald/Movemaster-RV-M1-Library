@@ -66,11 +66,15 @@ void setup()
 
     // The gripper commands work without a preceding "NT", so they are a safe
     // first test of the communication.
-    Serial.println("Gripper test: open (GO), close (GC), open (GO)...");
-    if (!robot.setGripperClosed(false) || !robot.setGripperClosed(true) || !robot.setGripperClosed(false))
+    bool gripperTest = false;
+    if (gripperTest)
     {
-        Serial.printf("ERROR: gripper command failed (error code %d).\n", robot.lastErrorCode());
-        return;
+        Serial.println("Gripper test: open (GO), close (GC), open (GO)...");
+        if (!robot.setGripperClosed(false) || !robot.setGripperClosed(true) || !robot.setGripperClosed(false))
+        {
+            Serial.printf("ERROR: gripper command failed (error code %d).\n", robot.lastErrorCode());
+            return;
+        }
     }
 
     // After power on the robot has to run "NT" before any positioning command,
@@ -104,12 +108,76 @@ void setup()
 
     Serial.println("Done.");
 
-    robot.nest();
-    delay(3000);
-    robot.moveToOrigin();
+    // robot.nest();
+    // delay(3000);
+    // robot.moveToOrigin();
+}
+
+void ReportPosition()
+{
+    MovemasterPosition position = robot.lastKnownPosition();
+    if (robot.readPosition(position))
+    {
+        Serial.printf("Current position: X=%.1f Y=%.1f Z=%.1f P=%.1f R=%.1f\n",
+                      position.x, position.y, position.z, position.p, position.r);
+    }
 }
 
 void loop()
 {
-    delay(1000);
+    bool autoMove = false;
+
+    if (autoMove)
+    {
+        if (!robot.setSpeed(9))
+        {
+            Serial.printf("ERROR: could not set speed (error code %d).\n", robot.lastErrorCode());
+            return;
+        }
+
+        Serial.println("Moving to position 1...");
+        MovemasterPosition position1;
+        position1.x = 282.9;
+        position1.y = 13.1;
+        position1.z = 814.5;
+        position1.p = 57.4;
+        position1.r = 0.0;
+        robot.moveTo(position1);
+        Serial.println("Position 1 reached.");
+
+        delay(100);
+
+        Serial.println("Moving to position 2...");
+        MovemasterPosition position2;
+        position2.x = -293.1;
+        position2.y = 251.1;
+        position2.z = 401.9;
+        position2.p = -23.6;
+        position2.r = 0.0;
+        robot.moveTo(position2);
+        Serial.println("Position 2 reached.");
+
+        delay(100);
+
+        Serial.println("Moving back to position 1...");
+        robot.moveTo(position1);
+        Serial.println("Position 1 reached.");
+
+        delay(100);
+
+        Serial.println("Moving to origin...");
+        robot.moveToOrigin();
+        Serial.println("Origin reached.");
+
+        delay(100);
+    }
+    else
+    {
+        MovemasterPosition position = robot.lastKnownPosition();
+        if (robot.readPosition(position))
+        {
+            ReportPosition();
+        }
+        delay(2000);
+    }
 }
